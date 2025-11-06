@@ -1,0 +1,14 @@
+# (you can remove the `version:` line to silence the warning)
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # leave this out unless you explicitly need Docker inside builds
+      # - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  jenkins_home:
